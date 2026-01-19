@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse Mobilité Urbaine</title>
+    <link rel="stylesheet" href="styles_v2.css">
+</head>
+<body>
+
+    <!-- Header Horizontal Sticky -->
+    <header>
+        <div class="logo">URBAN<span style="color:#fff">ANALYTICS</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#summary">Synthèse</a></li>
+                <li><a href="#eda">Données</a></li>
+                <li><a href="#network">Réseau</a></li>
+                <li><a href="#clustering">Clustering</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECTION 1 : HERO -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <div class="badge">Data Science Project 2026</div>
+                <h1 class="display">Structure Latente<br>des Flux Urbains</h1>
+                <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem auto;">
+                    Une approche combinant théorie des réseaux et clustering probabiliste pour révéler l'architecture fonctionnelle de la ville.
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <a href="#summary" style="padding: 1rem 2rem; background: var(--accent); color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600;">Découvrir l'analyse</a>
+                    <a href="report.md" style="padding: 1rem 2rem; background: transparent; border: 1px solid var(--border); color: var(--text-main); text-decoration: none; border-radius: 6px; font-weight: 600;">Lire le rapport complet</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2 : KPI & SYNTHESE -->
+        <section id="summary">
+            <h2>Chiffres Clés</h2>
+            <div class="bento-grid">
+                <div class="cell third">
+                    <div class="kpi-number">778</div>
+                    <div class="kpi-label">Stations Analysées</div>
+                </div>
+                <div class="cell third">
+                    <div class="kpi-number">1.05M</div>
+                    <div class="kpi-label">Trajets Traités</div>
+                </div>
+                <div class="cell third">
+                    <div class="kpi-number">82%</div>
+                    <div class="kpi-label">Variance Expliquée (SVD)</div>
+                </div>
+                <div class="cell full" style="flex-direction: row; align-items: center; justify-content: space-between;">
+                    <div>
+                        <h3>Insight Majeur</h3>
+                        <p style="color: var(--text-muted); max-width: 600px;">
+                            L'analyse révèle une structure polarisée : un cœur hyper-connecté entouré d'une périphérie diffuse. Cependant, le modèle probabiliste (GMM) montre que cette frontière est floue pour ~25% des stations.
+                        </p>
+                    </div>
+                    <div style="font-size: 3rem;">⚡</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3 : EDA & RESEAU -->
+        <section id="eda">
+            <h2>Exploration & Topologie</h2>
+            <div class="bento-grid">
+                <div class="cell half">
+                    <h3>Distribution des Trajets</h3>
+                    <div class="img-wrap">
+                        <img src="figs/01_duration_distribution.png" alt="Distribution Durée">
+                    </div>
+                    <div class="caption">La médiane des trajets est de 14 minutes, avec une longue traîne typique des usages mixtes (commute vs loisir).</div>
+                </div>
+                <div class="cell half">
+                    <h3>Dynamique Temporelle</h3>
+                    <div class="img-wrap">
+                        <img src="figs/02_trips_by_hour.png" alt="Heures de pointe">
+                    </div>
+                    <div class="caption">Deux pics majeurs (8h et 18h) confirment l'usage utilitaire prédominant du réseau.</div>
+                </div>
+                <div class="cell two-thirds">
+                    <h3>Topologie du Réseau</h3>
+                    <p style="margin-bottom: 1rem; color: var(--text-muted);">
+                        Le graphe des flux est "Scale-Free". Quelques hubs concentrent l'essentiel de la connectivité.
+                    </p>
+                    <div class="img-wrap">
+                        <img src="figs/30_graph_geo_top_edges.png" alt="Carte Géographique">
+                    </div>
+                </div>
+                <div class="cell third">
+                    <h3>Hubs Stratégiques</h3>
+                    <ul style="list-style: none; color: var(--text-muted); padding-top: 1rem;">
+                        <li style="margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;"><strong style="color:var(--text-main)">Hyde Park Corner</strong><br>3250 trajets sortants</li>
+                        <li style="margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;"><strong style="color:var(--text-main)">Aquatic Centre</strong><br>2451 trajets internes</li>
+                        <li><strong style="color:var(--text-main)">Waterloo Station</strong><br>Hub multimodal majeur</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4 : CLUSTERING -->
+        <section id="clustering">
+            <h2>Segmentation Fonctionnelle</h2>
+            <div class="bento-grid">
+                <div class="cell half">
+                    <h3>Partition Nette (K-means)</h3>
+                    <div class="img-wrap">
+                       <img src="figs/52_kmeans_clusters_map.png" alt="Carte Kmeans">
+                    </div>
+                    <div class="caption">Silhouette = 0.94. Séparation géographique claire entre le centre dense (violet) et la périphérie (jaune).</div>
+                </div>
+                <div class="cell half">
+                    <h3>Nuance & Incertitude (GMM)</h3>
+                    <div class="img-wrap">
+                       <img src="figs/61_gmm_clusters_uncertainty_map.png" alt="Carte GMM">
+                    </div>
+                    <div class="caption">En transparence : l'incertitude. Les stations transparentes sont des zones de transition fonctionnelle.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5 : CONCLUSION -->
+        <section id="conclusion" style="text-align: center;">
+            <div class="hero-content">
+                <h2>Conclusion</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                    Combiner l'analyse de graphes et le clustering latent permet de dépasser la simple carte géographique pour comprendre <strong>comment la ville est utilisée</strong>.
+                </p>
+                <div class="bento-grid" style="text-align: left;">
+                    <div class="cell third">
+                        <h3>Opérationnel</h3>
+                        <p style="color: var(--text-muted);">Cibler les hubs prioritaires pour la maintenance et le rééquilibrage.</p>
+                    </div>
+                    <div class="cell third">
+                        <h3>Stratégique</h3>
+                        <p style="color: var(--text-muted);">Planifier les extensions de réseau dans les zones d'incertitude fonctionnelle.</p>
+                    </div>
+                    <div class="cell third">
+                        <h3>Futur</h3>
+                        <p style="color: var(--text-muted);">Intégrer la dimension temporelle pour des modèles dynamiques.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+Data quality for stations (generated at 2026-01-19T11:12:08.967316Z)
+Latitude: min=51.454752 max=51.549369
+Longitude: min=-0.236769 max=-0.002275
+Total station rows after cleaning: 773
+Unique station_id (non-null): 773
+Missing station_id: 0
+Duplicate station_id count (est.): 0
+
+Note: Certaines lignes mal formées ont pu être ignorées lors du chargement pour garantir la qualité des analyses réseau.

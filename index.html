@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse Réseau Mobilité Urbaine</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation dots (optional JS logic could be added for active state) -->
+    <div class="nav-dots">
+        <a href="#intro" class="dot" title="Accueil"></a>
+        <a href="#summary" class="dot" title="Chiffres Clés"></a>
+        <a href="#context" class="dot" title="Contexte"></a>
+        <a href="#eda" class="dot" title="EDA"></a>
+        <a href="#network" class="dot" title="Réseau"></a>
+        <a href="#map" class="dot" title="Carte"></a>
+        <a href="#svd" class="dot" title="SVD"></a>
+        <a href="#kmeans" class="dot" title="K-means"></a>
+        <a href="#gmm" class="dot" title="GMM"></a>
+        <a href="#conclusion" class="dot" title="Conclusion"></a>
+    </div>
+
+    <main>
+        <!-- 1. Hero Slide -->
+        <section id="intro" class="hero">
+            <div class="container">
+                <h1>Analyse de Mobilité Urbaine</h1>
+                <p class="subtitle">Exploration structurelle d'un réseau de 778 stations par analyse de graphes et clustering probabiliste</p>
+                <div style="margin-top: 2rem;">
+                    <span style="display:inline-block; padding: 0.5rem 1rem; background:rgba(255,255,255,0.1); border-radius:4px;">Projet Data Science</span>
+                    <span style="display:inline-block; padding: 0.5rem 1rem; background:rgba(255,255,255,0.1); border-radius:4px;">Janvier 2026</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Executive Summary -->
+        <section id="summary">
+            <div class="container">
+                <h2 class="text-center">Synthèse des Résultats</h2>
+                <div class="grid-4" style="margin-top: 2rem;">
+                    <div class="stat-card">
+                        <span class="stat-value">778</span>
+                        <span class="stat-label">Stations Analysées</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">1.05M</span>
+                        <span class="stat-label">Trajets Traités</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">82.8%</span>
+                        <span class="stat-label">Variance SVD (20 dims)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">0.94</span>
+                        <span class="stat-label">Silhouette K-means (k=2)</span>
+                    </div>
+                </div>
+                <div class="text-block" style="margin-top: 2rem; text-align: center;">
+                    <p><strong>Insight majeur :</strong> Le réseau présente une structure binaire forte (centre vs périphérie) détectée par K-means, mais une incertitude probabiliste significative aux frontières (GMM).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Contexte & Objectifs -->
+        <section id="context">
+            <div class="container">
+                <h2>Contexte & Objectifs</h2>
+                <div class="grid-2">
+                    <div class="text-block">
+                        <h3>Problématique</h3>
+                        <p>Comprendre la structure fonctionnelle d’un réseau de stations à partir des flux observés, au-delà de la simple géographie.</p>
+                        <h3>Objectifs</h3>
+                        <ul>
+                            <li>Construire le graphe orienté des flux (CSR Matrix).</li>
+                            <li>Réduire la dimensionnalité (SVD) pour capter les motifs latents.</li>
+                            <li>Segmenter les stations (K-means, GMM) pour identifier des rôles fonctionnels.</li>
+                        </ul>
+                    </div>
+                    <div class="figure-card">
+                        <img src="assets/bike_station.jpg" alt="Station de vélo (Image illustrative)" onerror="this.src='https://via.placeholder.com/600x400?text=Illustration+Urban+Mobility'">
+                        <div class="figure-caption">Réseau dense et hétérogène de mobilité partagée.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Données & EDA -->
+        <section id="eda">
+            <div class="container">
+                <h2>Exploration des Données</h2>
+                <div class="grid-3">
+                    <div class="figure-card">
+                        <img src="figs/01_duration_distribution.png" alt="Distribution des durées" onerror="this.src='https://via.placeholder.com/400x300?text=Duration+Distribution'">
+                        <div class="figure-caption">Distribution log-normale des durées (médiane ~14min).</div>
+                    </div>
+                    <div class="figure-card">
+                        <img src="figs/02_trips_by_hour.png" alt="Trajets par heure" onerror="this.src='https://via.placeholder.com/400x300?text=Trips+by+Hour'">
+                        <div class="figure-caption">Pics de commute matin (8h) et soir (18h).</div>
+                    </div>
+                    <div class="text-block">
+                        <h3>Nettoyage & Qualité</h3>
+                        <ul>
+                            <li>Exclusion des durées aberrantes (> 24h).</li>
+                            <li>Matching robuste avec les stations enrichies.</li>
+                            <li>Observation d'une "Long Tail" d'usage : 10% des stations concentrent une part majeure du trafic.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Analyse Réseau -->
+        <section id="network">
+            <div class="container">
+                <h2>Analyse Réseau (Graph Mining)</h2>
+                <div class="grid-2">
+                    <div class="text-block">
+                        <h3>Matrice de Connectivité</h3>
+                        <p>Matrice creuse (CSR) <strong>778 × 778</strong>. Sparsité ~99.7%.</p>
+                        <h3>Hubs & Hiérarchie</h3>
+                        <p>Distribution des degrés en loi de puissance. Identification claire de "Super-Hubs" (Gares, parcs majeurs) qui structurent les flux.</p>
+                        <ul>
+                            <li>Hyde Park Corner</li>
+                            <li>Aquatic Centre</li>
+                            <li>Waterloo Station</li>
+                        </ul>
+                    </div>
+                    <div class="figure-card">
+                        <img src="figs/21_A_degree_distribution.png" alt="Distribution des degrés" onerror="this.src='https://via.placeholder.com/600x400?text=Degree+Distribution'">
+                        <div class="figure-caption">Forte hétérogénéité des degrés (Scale-free network).</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Visualisation Géographique -->
+        <section id="map">
+            <div class="container">
+                <h2>Géographie des Flux</h2>
+                <div class="figure-card" style="max-width: 800px; margin: 0 auto;">
+                    <img src="figs/30_graph_geo_top_edges.png" alt="Carte des flux majeurs" onerror="this.src='https://via.placeholder.com/800x500?text=Geographic+Map'">
+                    <div class="figure-caption">Top 0.5% des arêtes les plus fréquentées. Structure radiale et corridors denses au centre.</div>
+                </div>
+                <div class="text-block text-center" style="margin-top: 1rem;">
+                    <p>La géographie explique une partie des flux (proximité), mais les liens fonctionnels (corridors rapides) traversent parfois la ville.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Réduction de Dimension (SVD) -->
+        <section id="svd">
+            <div class="container">
+                <h2>Espace Latent (SVD)</h2>
+                <div class="grid-2">
+                    <div class="figure-card">
+                        <img src="figs/40_svd_explained_variance.png" alt="Variance SVD" onerror="this.src='https://via.placeholder.com/600x400?text=SVD+Variance'">
+                    </div>
+                    <div class="text-block">
+                        <h3>Pourquoi SVD Tronquée ?</h3>
+                        <p>Traite efficacement la matrice creuse et réduit le bruit.</p>
+                        <h3>Résultats</h3>
+                        <ul>
+                            <li><strong>Dim 1 :</strong> Capture ~33.5% de la variance (Volume global).</li>
+                            <li><strong>20 Dimensions :</strong> Capturent ~82.8% de l'information.</li>
+                        </ul>
+                        <p>Cet embedding de dim=20 sert d'entrée robuste pour les algorithmes de clustering.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Clustering K-means -->
+        <section id="kmeans">
+            <div class="container">
+                <h2>Segmentation par K-means</h2>
+                <div class="grid-3">
+                    <div class="figure-card">
+                        <img src="figs/51_kmeans_silhouette.png" alt="Silhouette Plot" onerror="this.src='https://via.placeholder.com/400x300?text=Silhouette'">
+                        <div class="figure-caption">Score Silhouette excellent (0.94) pour k=2.</div>
+                    </div>
+                    <div class="figure-card" style="grid-column: span 2;">
+                        <img src="figs/52_kmeans_clusters_map.png" alt="Carte Clusters K-means" onerror="this.src='https://via.placeholder.com/600x400?text=Kmeans+Map'">
+                        <div class="figure-caption">Partition nette : Cœur dense/Hubs (Cluster 1) vs Périphérie/Local (Cluster 2).</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Clustering Probabiliste (GMM) -->
+        <section id="gmm">
+            <div class="container">
+                <h2>Nuances Probabilistes (GMM)</h2>
+                <div class="grid-2">
+                    <div class="text-block">
+                        <h3>Au-delà de la partition binaire</h3>
+                        <p>Le GMM révèle que la séparation n'est pas si stricte.</p>
+                        <ul>
+                            <li>Selection automatique k=6 (BIC), mais structure quasi-unimodale.</li>
+                            <li>L'incertitude est forte aux zones de transition.</li>
+                        </ul>
+                    </div>
+                    <div class="figure-card">
+                        <img src="figs/61_gmm_clusters_uncertainty_map.png" alt="Carte Incertitude GMM" onerror="this.src='https://via.placeholder.com/600x400?text=GMM+Uncertainty'">
+                        <div class="figure-caption">Transparence = Faible confiance. De nombreuses stations sont "entre-deux".</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Conclusion -->
+        <section id="conclusion">
+            <div class="container">
+                <h2>Conclusion & Perspectives</h2>
+                <div class="grid-2">
+                    <div class="text-block" style="border-left-color: var(--success);">
+                        <h3>Apports</h3>
+                        <ul>
+                            <li>Pipeline robuste : Data -> Graph -> Embed -> Cluster.</li>
+                            <li>Identification claire des Hubs stratégiques.</li>
+                            <li>Validation d'une structure Centre/Périphérie dominante.</li>
+                        </ul>
+                    </div>
+                    <div class="text-block" style="border-left-color: var(--highlight);">
+                        <h3>Limites & Futur</h3>
+                        <ul>
+                            <li>Analyse statique (pas d'évolution temporelle fine).</li>
+                            <li>Manque de données externes (météo, événements).</li>
+                            <li><strong>Piste :</strong> Séries temporelles de graphes & GNN (Graph Neural Networks).</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="text-center" style="margin-top: 3rem; color: #666;">
+                    Généré automatiquement par Pipeline Data Science • Janvier 2026
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Simple script to highlight active dot based on scroll
+        const sections = document.querySelectorAll('section');
+        const dots = document.querySelectorAll('.dot');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    dots.forEach(dot => {
+                        dot.classList.toggle('active', dot.getAttribute('href') === '#' + id);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>

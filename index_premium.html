@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse Mobilité Urbaine - Rapport Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles_london.css">
+    <!-- Icônes Lucide (via CDN pour simplicité ou SVG inline) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="theme-urban-night">
+
+    <!-- Progress Bar -->
+    <div class="reading-progress-bar"></div>
+
+    <header class="glass-header">
+        <div class="logo">
+            <i data-lucide="bike" class="logo-icon" style="color: var(--accent-lime);"></i>
+            <span class="mono-text">LND_CYCLE_ANALYTICS</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#intro">Londres</a></li>
+                <li><a href="#kpi">KPIs</a></li>
+                <li><a href="#network">Réseau</a></li>
+                <li><a href="#clustering">Zones</a></li>
+                <li><a href="#conclusion">Insights</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="intro" class="hero-section reveal">
+            <div class="hero-content">
+                <span class="badge-pill accent-lime">SANTANDER CYCLES DATA</span>
+                <h1 class="glitch-text" data-text="LONDON BIKE NETWORK">LONDON BIKE NETWORK</h1>
+                <p class="subtitle">Analyse approfondie des flux de vélos en libre-service dans la métropole londonienne. <br> De la City à Hyde Park : décryptage des mouvements pendulaires et nocturnes.</p>
+                
+                <div class="action-buttons">
+                    <button class="btn-primary"><i data-lucide="map"></i> Explorer la Carte</button>
+                    <button class="btn-secondary"><i data-lucide="file-text"></i> Lire le Rapport</button>
+                </div>
+
+                <div class="hero-stats mono-text" style="margin-top: 2rem;">
+                    <span><i data-lucide="map-pin"></i> 778 STATIONS</span>
+                    <span>//</span>
+                    <span><i data-lucide="bike"></i> 1M+ TRAJETS</span>
+                    <span>//</span>
+                    <span><i data-lucide="navigation"></i> LONDRES, UK</span>
+                </div>
+            </div>
+            
+            <!-- Abstract Map Background Suggestion -->
+            <div class="hero-background-abstract">
+                <div class="thames-river"></div>
+            </div>
+        </section>
+
+        <!-- CONTEXTE DETAILLÉ -->
+        <section class="content-section reveal">
+            <h2 class="section-title"><i data-lucide="book-open"></i> Contexte : La Mobilité Londonienne</h2>
+            <div class="text-grid">
+                <div class="text-card glass-panel">
+                    <h3><i data-lucide="target" class="icon-accent"></i> Objectifs</h3>
+                    <p>
+                        Comprendre la dynamique du système <strong>Santander Cycles</strong> (bientôt 15 ans d'existence).
+                        L'étude vise à identifier les "poumons" de la ville : quelles stations respirent le matin ? Lesquelles s'activent la nuit ?
+                        Nous utilisons la théorie des graphes pour modéliser ces échanges complexes.
+                    </p>
+                </div>
+                <div class="text-card glass-panel">
+                    <h3><i data-lucide="database" class="icon-accent"></i> Données Massives</h3>
+                    <p>
+                        Analyse basée sur plus d'un million de trajets. 
+                        Le jeu de données couvre l'ensemble du Grand Londres, incluant les zones touristiques (Westminster) et les quartiers d'affaires (Canary Wharf).
+                        Filtrage rigoureux des trajets incohérents (< 1min) pour ne garder que la mobilité réelle.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENTO GRID KPI -->
+        <section id="kpi" class="content-section reveal">
+            <h2 class="section-title"><i data-lucide="bar-chart-2"></i> Chiffres Clés & Métriques</h2>
+            <div class="bento-grid">
+                <!-- Large Card -->
+                <div class="bento-card large-card glass-panel pulse-hover">
+                    <div class="card-header">
+                        <h4>Stations Totales</h4>
+                        <i data-lucide="map-pin" class="card-icon"></i>
+                    </div>
+                    <div class="metric-value mono-text text-accent-cyan">1,472</div>
+                    <p class="card-desc">Nombre total de stations actives analysées après nettoyage des données.</p>
+                </div>
+
+                <!-- Medium Card -->
+                <div class="bento-card medium-card glass-panel pulse-hover">
+                   <div class="card-header">
+                        <h4>Flux Moyen</h4>
+                        <i data-lucide="activity" class="card-icon"></i>
+                    </div>
+                    <div class="metric-value mono-text text-accent-lime">150.8 <small class="unit">trajets/h</small></div>
+                </div>
+
+                <!-- Medium Card -->
+                <div class="bento-card medium-card glass-panel pulse-hover">
+                    <div class="card-header">
+                         <h4>Composantes SVD</h4>
+                         <i data-lucide="layers" class="card-icon"></i>
+                     </div>
+                     <div class="metric-value mono-text">50</div>
+                     <p class="card-desc">Dimensions conservées pour l'analyse.</p>
+                 </div>
+
+                 <!-- Wide Card -->
+                 <div class="bento-card wide-card glass-panel pulse-hover">
+                    <div class="card-header">
+                        <h4><i data-lucide="zap"></i> Performance Clustering</h4>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comp-item">
+                            <span class="label">K-Means Silhouette</span>
+                            <span class="value mono-text text-accent-cyan">0.584</span>
+                        </div>
+                        <div class="comp-item">
+                            <span class="label">GMM AIC Score</span>
+                            <span class="value mono-text text-accent-lime">Low</span>
+                            <span class="suby">Meilleure généralisation</span>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- ANALYSE RESEAU & SVD -->
+        <section id="network" class="content-section reveal">
+            <h2 class="section-title"><i data-lucide="share-2"></i> Structure du Réseau & SVD</h2>
+            
+            <div class="split-layout">
+                <div class="text-content">
+                    <h3>Analyse de la Connectivité</h3>
+                    <p>
+                        L'analyse graphique révèle un réseau fortement connexe. La distribution des degrés suit une loi de puissance, caractéristique des réseaux "scale-free".
+                        Certaines stations, identifiées comme des <strong>hubs</strong>, concentrent une part disproportionnée du trafic.
+                    </p>
+                    <div class="insight-box glass-panel accent-border-left">
+                        <i data-lucide="lightbulb" class="inline-icon"></i>
+                        <strong>Insight SVD :</strong> La décomposition en valeurs singulières montre qu'une grande partie de la variance (fluidité du trafic) peut être expliquée par un nombre réduit de dimensions latentes, suggérant des "routes préférentielles" très structurées.
+                    </div>
+                </div>
+                <div class="visual-container glass-panel dark-map-style">
+                    <img src="figs/40_svd_explained_variance.png" alt="SVD Scree Plot" class="data-viz-img">
+                    <span class="img-caption mono-text">Fig 1. Décroissance des Valeurs Singulières</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLUSTERING GMM -->
+        <section id="clustering" class="content-section reveal">
+            <h2 class="section-title"><i data-lucide="users"></i> Segmentation (GMM vs K-Means)</h2>
+            
+            <div class="tab-container glass-panel">
+                <div class="tab-header">
+                    <span class="tab-title active">Analyse Spatiale</span>
+                    <span class="tab-badge mono-text">GMM: 4 CLUSTERS</span>
+                </div>
+                <div class="tab-content">
+                    <div class="text-block">
+                        <p>
+                            L'application du modèle de mélange gaussien (GMM) a permis d'identifier 4 clusters distincts de stations, basés sur leurs profils d'arrivée et de départ.
+                            Contrairement à K-Means qui impose des frontières rigides, GMM capture mieux les nuances des zones de transition (hypercentre vs périphérie).
+                        </p>
+                    </div>
+                    
+                    <div class="grid-2-col">
+                        <div class="cluster-card glass-panel">
+                            <div class="cluster-header">
+                                <span class="dot cluster-1"></span>
+                                <span class="cluster-name">Cluster 1 : Hypercentre Actif</span>
+                            </div>
+                            <p>Stations à fort renouvellement, flux constants toute la journée. Zones touristiques et d'affaires.</p>
+                        </div>
+                        <div class="cluster-card glass-panel">
+                            <div class="cluster-header">
+                                <span class="dot cluster-2"></span>
+                                <span class="cluster-name">Cluster 2 : Pendulaire Matin</span>
+                            </div>
+                            <p>Zones résidentielles avec pics de départs le matin et retours le soir.</p>
+                        </div>
+                         <div class="cluster-card glass-panel">
+                            <div class="cluster-header">
+                                <span class="dot cluster-3"></span>
+                                <span class="cluster-name">Cluster 3 : Loisirs / Soirée</span>
+                            </div>
+                            <p>Active principalement en fin de journée et week-end. Parcs et zones de sortie.</p>
+                        </div>
+                         <div class="cluster-card glass-panel">
+                            <div class="cluster-header">
+                                <span class="dot cluster-4"></span>
+                                <span class="cluster-name">Cluster 4 : Périphérie Calme</span>
+                            </div>
+                            <p>Stations à faible volume mais essentielles pour le maillage territorial.</p>
+                        </div>
+                    </div>
+
+                    <div class="visual-container large-viz glass-panel dark-map-style" style="margin-top: 2rem;">
+                        <img src="figs/61_gmm_clusters_uncertainty_map.png" alt="Carte des Clusters GMM" class="data-viz-img">
+                        <span class="img-caption mono-text">Fig 2. Distribution Spatiale des Clusters (GMM)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSION CHECKCARDS -->
+        <section id="conclusion" class="content-section reveal">
+            <h2 class="section-title"><i data-lucide="check-circle"></i> Conclusions Stratégiques</h2>
+            
+            <div class="checkcards-grid">
+                <div class="checkcard glass-panel">
+                    <div class="check-icon"><i data-lucide="check"></i></div>
+                    <div class="check-content">
+                        <h4>Polarisation Forte</h4>
+                        <p>Le réseau est fortement polarisé autour de quelques hubs centraux qui dictent la dynamique globale.</p>
+                    </div>
+                </div>
+
+                <div class="checkcard glass-panel">
+                    <div class="check-icon"><i data-lucide="check"></i></div>
+                    <div class="check-content">
+                        <h4>Prédictibilité Temporelle</h4>
+                        <p>Les motifs temporels sont stables (semaine vs week-end), permettant d'envisager une régulation prédictive des stocks de vélos.</p>
+                    </div>
+                </div>
+
+                <div class="checkcard glass-panel">
+                    <div class="check-icon"><i data-lucide="check"></i></div>
+                    <div class="check-content">
+                        <h4>Impact GMM</h4>
+                        <p>L'approche probabiliste (GMM) surpasse l'approche géométrique (K-Means) pour segmenter des données de mobilité bruitées.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="glass-footer">
+        <p class="mono-text">PROJET ANALYSE DE DONNÉES &copy; 2026</p>
+        <div class="socials">
+            <i data-lucide="github"></i>
+            <i data-lucide="linkedin"></i>
+        </div>
+    </footer>
+
+    <script>
+        // Initialisation des icônes Lucide
+        lucide.createIcons();
+
+        // Reveal Animation on Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Reading Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            document.querySelector('.reading-progress-bar').style.width = progress + '%';
+        });
+    </script>
+</body>
+</html>

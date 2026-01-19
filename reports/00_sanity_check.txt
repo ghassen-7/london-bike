@@ -1,0 +1,6 @@
+Sanity check generated at 2026-01-19T11:11:57.913809Z
+Stations: shape=(773, 5)
+Journeys: shape=(1048575, 14)
+A matrix loaded type=<class 'scipy.sparse._csr.csr_matrix'> shape=(779, 779)
+mu_z: shape=(779, 17)
+Aucun champ d'id connu trouvé dans journeys pour vérifier matching

@@ -1,0 +1,17 @@
+# Streamlit App Requirements
+# London Bike Share Network Analysis Dashboard
+
+# Core dependencies
+streamlit>=1.28.0
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+
+# Visualization (if needed for on-the-fly plots)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Optional (for advanced features)
+# networkx>=3.1  # If you want to enable graph viz in-app
+# plotly>=5.17.0  # For interactive plots (alternative to matplotlib)
